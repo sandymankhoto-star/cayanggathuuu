@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial untuk Adristy Febianne Dewi</title>
+    <style>
+        /* CSS: Mengatur tampilan visual agar romantis dan cantik */
+        :root {
+            --pink-dark: #ff4d6d;
+            --pink-light: #ffccd5;
+            --pink-bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--pink-bg);
+            color: #590d22;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 { color: var(--pink-dark); font-size: 2rem; margin-bottom: 10px; }
+        p { line-height: 1.6; font-size: 1.1rem; }
+
+        /* Animasi Tombol */
+        .btn-group { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-main { background-color: var(--pink-dark); color: white; }
+        .btn-main:hover { background-color: #c9184a; transform: scale(1.05); }
+
+        /* Elemen Animasi Hati Berjatuhan */
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            color: var(--pink-dark);
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1>Halo, Adristy Febianne Dewi! 🌸</h1>
+            <p>Selamat Ulang Tahun & Hari Valentine untuk cayanggkuu yangg palingg spesiall. semoga harimu penuh dengan tawaa, cintaa, dan kebahagiaan yangg selaluu adaa cayangg.</p>
+            <p><i>"Kamu adalah alasan di balik senyummkuu hari ini."</i></p>
+            
+            <div class="btn-group">
+                <!-- Tombol Interaktif -->
+                <button class="btn btn-main" onclick="tambahPesan()">Kirim Ucapan Balik</button>
+                <button class="btn btn-main" onclick="shareWA()">Bagikan ke WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript: Membuat efek hujan hati secara otomatis
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Jalankan animasi setiap 300ms
+        setInterval(createHeart, 300);
+
+        // Fungsi interaktif sederhana
+        function tambahPesan() {
+            alert("Terima kasih sudah membaca ini, cayanggg! Pesanmu telah tersimpan di hati.");
+        }
+
+        function shareWA() {
+            const url = window.location.href;
+            const text = "Lihat kejutan manis untuk Adristy Febianne Dewi di sini: ";
+            window.open(`https://wa.me{encodeURIComponent(text + url)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
